@@ -1,0 +1,541 @@
+{
+  "slug": "polsek-kapuas-tengah",
+  "base": "https://polsekkapuastengah.id/",
+  "caseDir": "/home/claude/adjisena-web/work/polsek-kapuas-tengah",
+  "mask": [
+    ".wcard img",
+    ".wcard b",
+    ".person .ph img",
+    ".person b",
+    "[data-chief] img",
+    "[data-chief-name]",
+    "[data-grp=kapolsek] img",
+    "[data-grp=kapolsek] h3",
+    ".post .img img",
+    ".post p",
+    ".feature img",
+    ".feature p",
+    ".slide img:not(.pbm-hero)",
+    ".reel img.bg"
+  ],
+  "hideCss": "[data-chief] img,[data-grp=kapolsek] img,.person .ph img{filter:blur(26px) saturate(.4)!important}",
+  "shots": [
+    {
+      "id": "hero",
+      "type": "video",
+      "path": "/",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "settle": 2000,
+      "steps": [
+        {
+          "wait": 2000
+        },
+        {
+          "scroll": 800
+        },
+        {
+          "wait": 700
+        },
+        {
+          "scroll": 900
+        },
+        {
+          "wait": 700
+        },
+        {
+          "scroll": 900
+        },
+        {
+          "wait": 700
+        },
+        {
+          "scroll": 900
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "lang-switch",
+      "type": "video",
+      "path": "/",
+      "devices": [
+        "desktop"
+      ],
+      "settle": 1800,
+      "steps": [
+        {
+          "wait": 1800
+        },
+        {
+          "click": ".tools .lang [data-lang=en]"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".tools .lang [data-lang=nij]"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".tools .lang [data-lang=id]"
+        },
+        {
+          "wait": 1800
+        }
+      ]
+    },
+    {
+      "id": "lang-switch",
+      "type": "video",
+      "path": "/",
+      "devices": [
+        "mobile"
+      ],
+      "settle": 1800,
+      "steps": [
+        {
+          "wait": 1200
+        },
+        {
+          "tap": ".menu-btn"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "tap": "nav .lang-m [data-lang=en]"
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "tap": "nav .lang-m [data-lang=nij]"
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "tap": ".menu-btn"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": 600
+        },
+        {
+          "wait": 1800
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "type": "video",
+      "path": "/layanan.html",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "settle": 1500,
+      "before": [
+        {
+          "scroll": ".next-steps"
+        }
+      ],
+      "steps": [
+        {
+          "wait": 1000
+        },
+        {
+          "click": ".next-steps [data-form=book]"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "type": [
+            "#f-nama",
+            "DEMO Warga Contoh",
+            70
+          ]
+        },
+        {
+          "type": [
+            "#f-hp",
+            "080000000009",
+            70
+          ]
+        },
+        {
+          "select": [
+            "#f-layanan",
+            "Surat kehilangan"
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "fill": [
+            "#f-tgl",
+            "$DEMO_DATE"
+          ]
+        },
+        {
+          "press": "Tab"
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "click": "#form-dlg [type=submit]"
+        },
+        {
+          "waitFor": "#form-dlg .result:not([hidden])"
+        },
+        {
+          "wait": 2200
+        }
+      ]
+    },
+    {
+      "id": "dpo-public",
+      "type": "video",
+      "path": "/pencarian-orang.html",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "settle": 2000,
+      "before": [
+        {
+          "scroll": ".wtabs"
+        }
+      ],
+      "steps": [
+        {
+          "wait": 1200
+        },
+        {
+          "click": "[data-src=pusiknas]"
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "type": [
+            ".wsearch",
+            "narkotika"
+          ]
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "scroll": 450
+        },
+        {
+          "wait": 1800
+        }
+      ]
+    },
+    {
+      "id": "login-staf",
+      "type": "video",
+      "path": "https://admin.polsekkapuastengah.id/",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "settle": 1200,
+      "steps": [
+        {
+          "wait": 900
+        },
+        {
+          "type": [
+            "#code",
+            "XXXX-DEMO-XXXX"
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "fill": [
+            "#code",
+            "$POLSEK_DEMO_CODE"
+          ]
+        },
+        {
+          "click": "#login-f button[type=submit]"
+        },
+        {
+          "waitFor": "#menu"
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "mask": [
+        "#code"
+      ]
+    },
+    {
+      "id": "konsol-inbox",
+      "type": "video",
+      "path": "https://admin.polsekkapuastengah.id/",
+      "devices": [
+        "desktop"
+      ],
+      "settle": 1800,
+      "steps": [
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=Kebakaran hutan dan lahan"
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "before": [
+        {
+          "fill": [
+            "#code",
+            "$POLSEK_DEMO_CODE"
+          ]
+        },
+        {
+          "click": "#login-f button[type=submit]"
+        },
+        {
+          "waitFor": "#menu"
+        },
+        {
+          "goto": "https://admin.polsekkapuastengah.id/#/pengaduan"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "konsol-inbox",
+      "type": "video",
+      "path": "https://admin.polsekkapuastengah.id/",
+      "devices": [
+        "mobile"
+      ],
+      "settle": 1800,
+      "steps": [
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=Gangguan kamtibmas atau konflik warga"
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "before": [
+        {
+          "fill": [
+            "#code",
+            "$POLSEK_DEMO_CODE"
+          ]
+        },
+        {
+          "click": "#login-f button[type=submit]"
+        },
+        {
+          "waitFor": "#menu"
+        },
+        {
+          "goto": "https://admin.polsekkapuastengah.id/#/pengaduan"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "konsol-news",
+      "type": "video",
+      "path": "https://admin.polsekkapuastengah.id/",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "settle": 1800,
+      "steps": [
+        {
+          "wait": 1200
+        },
+        {
+          "click": "#add"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "type": [
+            "#drawer [name=\"title.id\"]",
+            "Patroli malam di Desa Pujon",
+            80
+          ]
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "before": [
+        {
+          "fill": [
+            "#code",
+            "$POLSEK_DEMO_CODE"
+          ]
+        },
+        {
+          "click": "#login-f button[type=submit]"
+        },
+        {
+          "waitFor": "#menu"
+        },
+        {
+          "goto": "https://admin.polsekkapuastengah.id/#/berita"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "mask": [
+        "#view img"
+      ]
+    },
+    {
+      "id": "dpo-sync",
+      "type": "video",
+      "path": "https://admin.polsekkapuastengah.id/",
+      "devices": [
+        "desktop"
+      ],
+      "settle": 1800,
+      "seconds": 16,
+      "steps": [
+        {
+          "wait": 1000
+        },
+        {
+          "scroll": "#sync"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#sync"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "before": [
+        {
+          "fill": [
+            "#code",
+            "$POLSEK_DEMO_CODE"
+          ]
+        },
+        {
+          "click": "#login-f button[type=submit]"
+        },
+        {
+          "waitFor": "#menu"
+        },
+        {
+          "goto": "https://admin.polsekkapuastengah.id/#/dasbor"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "dpo-sync-done",
+      "type": "video",
+      "path": "https://admin.polsekkapuastengah.id/",
+      "devices": [
+        "desktop",
+        "mobile"
+      ],
+      "settle": 1800,
+      "steps": [
+        {
+          "wait": 1200
+        },
+        {
+          "scroll": "#sync"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "before": [
+        {
+          "fill": [
+            "#code",
+            "$POLSEK_DEMO_CODE"
+          ]
+        },
+        {
+          "click": "#login-f button[type=submit]"
+        },
+        {
+          "waitFor": "#menu"
+        },
+        {
+          "goto": "https://admin.polsekkapuastengah.id/#/dasbor"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "imbauan-narkoba",
+      "path": "/assets/imbauan-narkoba.svg",
+      "devices": [
+        "desktop"
+      ],
+      "selector": "svg",
+      "device": "none"
+    },
+    {
+      "id": "imbauan-hoaks",
+      "path": "/assets/imbauan-hoaks.svg",
+      "devices": [
+        "desktop"
+      ],
+      "selector": "svg",
+      "device": "none"
+    },
+    {
+      "id": "imbauan-lahan",
+      "path": "/assets/imbauan-lahan.svg",
+      "devices": [
+        "desktop"
+      ],
+      "selector": "svg",
+      "device": "none"
+    }
+  ]
+}
